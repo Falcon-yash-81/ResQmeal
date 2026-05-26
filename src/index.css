@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyan-glow: #00f2ff;
+  --color-emerald-glow: #10b981;
+  --color-orange-glow: #f97316;
+  --color-space-dark: #050608;
+  --color-glass-dark: rgba(255, 255, 255, 0.03);
+  --font-sans: "Poppins", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Base resets & scrollbar styling with dot-grid pattern */
+html, body {
+  background-color: #050608;
+  color: #ffffff;
+  font-family: 'Inter', var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(0, 242, 255, 0.4)); }
+  50% { filter: drop-shadow(0 0 16px rgba(16, 185, 129, 0.7)); }
+}
+
+@keyframes wave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite;
+}
+
+.aurora-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.05) 0%, transparent 60%);
+  filter: blur(80px);
+}
+
+/* Custom shadow / glow utilities using active theme colors */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+}
+
+/* Glassmorphism panel styling */
+.glass, .glass-panel {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px;
+}
+
+/* Header/title gradient classes */
+.headline {
+  font-family: 'Poppins', var(--font-sans);
+  background: linear-gradient(to right, #ffffff 10%, rgba(255, 255, 255, 0.55) 100%);
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  text-fill-color: transparent !important;
+}
+
+/* Custom interactive scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 255, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.7);
+}
+
+/* Waveform bars for prediction visualizers */
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  background-color: var(--color-cyan-glow);
+  margin: 0 1px;
+  animation: bouncewave 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes bouncewave {
+  0% { height: 5px; }
+  100% { height: 28px; }
+}
+
+/* Map popup styled overrides */
+.leaflet-popup-content-wrapper {
+  background: rgba(5, 6, 8, 0.95) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(0, 242, 255, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+}
+.leaflet-popup-tip {
+  background: rgba(5, 6, 8, 0.95) !important;
+  border: 1px solid rgba(0, 242, 255, 0.45) !important;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ResQMeal Food Donation System",
+  "description": "Smart food recovery platform utilizing intelligent matching algorithms and Dijkstra routing to rescue excess food and deliver to communities in need.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
